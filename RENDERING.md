@@ -33,6 +33,8 @@ python3 src/verify.py --rendered
 
 Each film is 1080 × 1350 at 30 frames per second with stereo AAC. The [score](src/music.py) synthesizes the music and street sounds from a fixed seed.
 
+To recreate the overhead map, run `bash src/map.sh`. It renders the streets and buildings to `output/blocks.jpg` with the same camera projection used by [the interactive viewer](docs/view.js). The viewer draws vehicles, lights and cab markers on top.
+
 ## Inside the renderer
 
 1. [pack.py](src/pack.py) reads both JSON replays, preserves vehicle IDs and packs their positions at 10 Hz.

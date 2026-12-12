@@ -45,6 +45,18 @@ Both files cover 210 seconds at 10 Hz, beginning 340 seconds into the run. The f
 
 Cab 200081 waits before W37 from approximately t = 51 to 81 s in the simultaneous run and has no qualifying stop in the retimed segment. At t = 60 s, 57 northbound vehicles between the W35 and W39 centers are below 0.5 m/s in that run versus zero in the retimed run. This is a single frame. The film seed's separate six-cycle measurement cohort averaged 60.87 vs 31.44 s northbound and 46.89 vs 47.88 s across. Highlighted cabs came from the earlier arrivals and are illustrative.
 
+## Interactive comparison
+
+Open [the browser viewer](../docs/index.html) locally. It starts paused 26.2 seconds into the trip. Press play to continue, or restart to watch the two trips from W35. Change the time between greens on the right in half-second increments from 0 to 11 seconds. The left side always stays at 0.
+
+The viewer runs [a JavaScript version](../docs/traffic.js) of the same 14-lane model in the browser using seed 313. Each side starts its clock when that cab crosses W35 and freezes at W39. With the default timings both entries occur at the same instant. Larger offsets can change when the cab first enters. The highlighted symbol is enlarged so you can follow it on a phone. The map is a straight-down rendering of the film's city. The controls and traffic remain interactive offline.
+
+The two trip times refer only to that cab. Several offsets let this particular driver through without stopping. To compare the whole cohort, run `python3 run.py --gap 8` from the repository root. The full study considered 14 candidates. The viewer offers nine extra gaps below 5 seconds for exploration.
+
+### Check the browser against C++
+
+With Node.js 18 or newer, run `node tests/replay.js` from the repository root to check the two published replays. Use `python3 tests/compare.py` to compile the C++ model and compare all 23 slider settings. Each check covers the 731 sampled instants from simulation time 373 to 446 seconds. It compares the vehicle IDs, geometry, position, speed, braking and both signal directions against the C++ data stored to three decimal places.
+
 ## Files and variables
 
 - `model.cpp` defines the motion model, signal logic, seeded demand, audits and exports. `study.py` runs the comparison, checks replay clocks, vehicle movement, identities and matched demand, and verifies saved data byte by byte.
