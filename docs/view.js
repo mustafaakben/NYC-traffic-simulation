@@ -248,6 +248,15 @@
     if (e.target === dialog) dialog.close();
   });
   dialog.addEventListener("close", () => film.pause());
+  // A shared link can open on a particular timing and instant, even offline.
+  const params = new URLSearchParams(location.search);
+  function readNumber(key, fallback, max, scale) {
+    if (!params.get(key)?.trim()) return fallback;
+    const value = Number(params.get(key));
+    return value >= 0 && value <= max && Number.isInteger(value * scale) ? value : fallback;
+  }
+  offset.value = String(readNumber("gap", Number(offset.value), 11, 2));
+  cursor = readNumber("t", cursor, 69, 10);
   chooseGap();
-  if (new URLSearchParams(location.search).has("film")) watch(false);
+  if (params.has("film")) watch(false);
 })();

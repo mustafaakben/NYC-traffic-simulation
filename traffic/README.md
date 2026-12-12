@@ -53,6 +53,8 @@ The viewer runs [a JavaScript version](../docs/traffic.js) of the same 14-lane m
 
 The two trip times refer only to that cab. Several offsets let this particular driver through without stopping. To compare the whole cohort, run `python3 run.py --gap 8` from the repository root. The full study considered 14 candidates. The viewer offers nine extra gaps below 5 seconds for exploration.
 
+To share an example, add `?gap=4.5&t=32.7` to the viewer URL. The first number is the offset in seconds between adjacent lights. The second is the elapsed time in seconds since each cab crossed W35.
+
 ### Check the browser against C++
 
 With Node.js 18 or newer, run `node tests/replay.js` from the repository root to check the two published replays. Use `python3 tests/compare.py` to compile the C++ model and compare all 23 slider settings. Each check covers the 731 sampled instants from simulation time 373 to 446 seconds. It compares the vehicle IDs, geometry, position, speed, braking and both signal directions against the C++ data stored to three decimal places.

@@ -1,12 +1,14 @@
 # Four blocks of Sixth Avenue
 
-**[Watch the 24-second film](https://raw.githubusercontent.com/mustafaakben/NYC-traffic-simulation/main/docs/120-mornings.mp4)** · [Run the experiment](#run-the-experiment) · [Read the methods](traffic/README.md)
+**[Try the simulation](https://mustafaakben.github.io/NYC-traffic-simulation/)** · [Watch the 24-second film](https://mustafaakben.github.io/NYC-traffic-simulation/?film=1) · [Download the MP4](https://mustafaakben.github.io/NYC-traffic-simulation/120-mornings.mp4) · [Read the methods](traffic/README.md)
 
 A green light at 39th Street is of very little use if you’re still at 35th.
 
 I sent the same yellow cab up four blocks of Manhattan twice. In one simulation, all five lights turn green at once. In the other, each light turns green eight seconds after the one before it. Same drivers. Same 34 seconds of green at every light. Watch the cab at 37th.
 
-[![The yellow cab in traffic, the two runs side by side and the estimated total travel time over 120 mornings](docs/preview.jpg)](https://raw.githubusercontent.com/mustafaakben/NYC-traffic-simulation/main/docs/120-mornings.mp4)
+[![The yellow cab in traffic, the two runs side by side and the estimated total travel time over 120 mornings](docs/preview.jpg)](https://mustafaakben.github.io/NYC-traffic-simulation/?film=1)
+
+**Try it yourself.** [Open the two maps](https://mustafaakben.github.io/NYC-traffic-simulation/) and press play. Set the gap to zero and both cabs will move together. Then compare [4.5 seconds](https://mustafaakben.github.io/NYC-traffic-simulation/?gap=4.5&t=32.7) with [5 seconds](https://mustafaakben.github.io/NYC-traffic-simulation/?gap=5&t=32.7). That half-second change per block determines whether this cab has to stop at 39th. You can also [download the project](https://github.com/mustafaakben/NYC-traffic-simulation/archive/refs/heads/main.zip), unzip it and open `docs/index.html` offline.
 
 ## What changed?
 
@@ -51,11 +53,12 @@ GPT-6.3 Astra in Codex helped build the model and test 14 timing plans. The sear
 
 | File | What’s inside |
 | --- | --- |
+| [Interactive viewer](docs/) | A standalone browser simulation, two maps and the film, with no build step |
 | [Traffic model](traffic/model.cpp) | Vehicle arrivals, following distances, braking, traffic lights and checks for conflicts |
 | [Study and results](traffic/README.md) | How the plans were compared, assumptions, data dictionary and replay format |
 | [Summary](traffic/summary.csv) · [All 670 runs](traffic/runs.csv) | Tuning, validation, stress tests and the two runs in the film |
 | [Street data](data/README.md) | Four public street segments and their conversion to meters |
-| [Film production](RENDERING.md) | The 3D city, camera, animation, original score and rendering instructions |
+| [Film production](RENDERING.md) · [All four cuts](https://github.com/mustafaakben/NYC-traffic-simulation/releases) | The 3D city, camera, animation, original score and rendering instructions |
 
 To check the saved results, run `python3 src/verify.py --data-only`. To rebuild all 670 simulations and compare the seven exported files, run `python3 traffic/study.py`. Both checks leave the published data intact.
 
