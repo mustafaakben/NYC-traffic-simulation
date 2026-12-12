@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.mp4 binary
+*.jpg binary
+*.png binary
+*.csv text eol=lf
+traffic/*.json -diff linguist-generated=true
+traffic/*.csv linguist-generated=true

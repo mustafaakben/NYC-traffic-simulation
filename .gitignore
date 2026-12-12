@@ -1,0 +1,14 @@
+# Local render products and compiler scratch space
+/temp/
+/output/
+/traffic/replay-*/
+/traffic/model
+
+# Development environments
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.DS_Store
+.env
+.env.*
